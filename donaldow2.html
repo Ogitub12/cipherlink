@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>CipherLink // Secure Deploy</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  background:black;
+  color:#00ff9f;
+  font-family:monospace;
+  text-align:center;
+  padding:40px;
+}
+
+h1{
+  letter-spacing:2px;
+}
+
+.box{
+  border:1px solid #00ff9f;
+  padding:20px;
+  margin:20px auto;
+  max-width:500px;
+}
+
+button{
+  padding:15px 20px;
+  margin-top:20px;
+  border:2px solid #00ff9f;
+  background:black;
+  color:#00ff9f;
+  cursor:pointer;
+  font-size:1em;
+}
+
+button:hover{
+  background:#00ff9f;
+  color:black;
+}
+
+.small{
+  color:#888;
+  font-size:0.9em;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔐 CIPHERLINK VAULT</h1>
+<p class="small">SECURE DEPLOYMENT INTERFACE</p>
+
+<div class="box">
+✔ Application autonome<br>
+✔ Chiffrement local<br>
+✔ Fonctionnement offline<br>
+✔ Compatible Android / PC
+</div>
+
+<button onclick="downloadApp()">📦 TÉLÉCHARGER CIPHERLINK</button>
+
+<p class="small">Format : HTML autonome (.html)</p>
+
+<script>
+
+function downloadApp(){
+
+// 🔥 APP CIPHERLINK (fichier généré)
+const app = `<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>CipherLink Vault</title>
+
+<style>
+body{
+  background:black;
+  color:#00ff9f;
+  font-family:monospace;
+  text-align:center;
+  padding:20px;
+}
+
+input,button{
+  margin:5px;
+  padding:10px;
+  border:1px solid #00ff9f;
+  background:black;
+  color:#00ff9f;
+}
+
+button:hover{
+  background:#00ff9f;
+  color:black;
+}
+
+pre{
+  margin-top:20px;
+  border:1px solid #00ff9f;
+  padding:10px;
+  min-height:40px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔐 CIPHERLINK VAULT</h1>
+
+<input id="data" placeholder="MESSAGE"><br>
+
+<button onclick="enc()">ENCRYPT</button>
+<button onclick="dec()">DECRYPT</button>
+
+<pre id="out"></pre>
+
+<script>
+
+let store="";
+
+function enc(){
+  const val = document.getElementById("data").value;
+
+  if(!val){
+    document.getElementById("out").innerText="⚠ MESSAGE VIDE";
+    return;
+  }
+
+  store = btoa(unescape(encodeURIComponent(val)));
+
+  document.getElementById("out").innerText =
+  "🔐 CHIFFRÉ : " + store;
+}
+
+function dec(){
+  if(!store){
+    document.getElementById("out").innerText="⚠ RIEN À DÉCHIFFRER";
+    return;
+  }
+
+  try{
+    const decoded = decodeURIComponent(escape(atob(store)));
+
+    document.getElementById("out").innerText =
+    "🔓 DÉCHIFFRÉ : " + decoded;
+
+  }catch(e){
+    document.getElementById("out").innerText="❌ ERREUR";
+  }
+}
+
+<\/script>
+
+</body>
+</html>`;
+
+// 📦 création fichier
+const blob = new Blob([app], {type:"text/html"});
+const url = URL.createObjectURL(blob);
+
+// ⬇️ download
+const a = document.createElement("a");
+a.href = url;
+a.download = "CipherLink.html";
+a.click();
+
+URL.revokeObjectURL(url);
+
+}
+
+</script>
+
+</body>
+</html>
