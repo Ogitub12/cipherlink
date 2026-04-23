@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>CipherLink Vault - Secure Messaging</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<link rel="manifest" href="manifest.json">
+<body>
+<button onclick="downloadCipherLink()">
+📦 Télécharger CipherLink Vault
+</button>
+<header class="hero">
+  <h1>🛡️ CipherLink Vault</h1>
+  <p>Secure messaging system — zero server, full encryption</p>
+
+</header>
+
+<section class="pitch">
+
+  <h2>💡 Le problème</h2>
+  <p>Les messages classiques passent par des serveurs non sécurisés.</p>
+
+  <h2>⚡ La solution</h2>
+  <p>CipherLink chiffre les messages directement sur ton appareil.</p>
+
+</section>
+
+<section class="download">
+
+  <h2>📦 Télécharger</h2>
+
+  <button onclick="download('android')">🤖 Android APK</button>
+  <button onclick="download('windows')">🪟 Windows EXE</button>
+  <button onclick="download('web')">🌐 Version Web</button>
+
+  <p id="autoDetect"></p>
+
+</section>
+
+<footer>
+  <p>Projet portfolio — Owen © — HETIC candidate</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

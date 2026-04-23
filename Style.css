@@ -1,0 +1,38 @@
+﻿body {
+    margin: 0;
+    font-family: monospace;
+    background: black;
+    color: #00ffcc;
+    text-align: center;
+}
+
+/* HERO */
+.hero {
+    padding: 60px;
+    background: radial-gradient(circle, #001a1a, black);
+}
+
+button {
+    background: black;
+    border: 2px solid #00ffcc;
+    color: #00ffcc;
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00ffcc;
+    color: black;
+}
+
+.pitch, .download {
+    padding: 40px;
+    border-top: 1px solid #00ffcc;
+}
+
+footer {
+    padding: 20px;
+    opacity: 0.5;
+}
